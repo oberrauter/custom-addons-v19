@@ -9,3 +9,6 @@ partner_deduplicate_email/scripts/*.log
 partner_deduplicate_email/scripts/duplikate.csv
 partner_deduplicate_email/scripts/preview-fuzzy-*.csv
 partner_deduplicate_email/scripts/.env
+
+# Office-Lock-Files
+.~lock.*#
