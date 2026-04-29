@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="param_partner_dedup_enabled" model="ir.config_parameter">
+            <field name="key">partner_dedup.enabled</field>
+            <field name="value">True</field>
+        </record>
+
+        <!-- Match-Strategie:
+             - email_only:               nur E-Mail (riskant bei Familien/geteilten Mailboxen)
+             - email_and_name_strict:    E-Mail + exakter normalisierter Name
+             - email_and_name_fuzzy:     E-Mail + Name-Ähnlichkeit ≥ Threshold (DEFAULT)
+        -->
+        <record id="param_partner_dedup_match_strategy" model="ir.config_parameter">
+            <field name="key">partner_dedup.match_strategy</field>
+            <field name="value">email_and_name_fuzzy</field>
+        </record>
+
+        <!-- Schwellwert (0.0–1.0) nur für email_and_name_fuzzy.
+             0.90 (Default): Reihenfolge & Tippfehler matchen, Ehepaare bleiben getrennt.
+             0.95: konservativer (nur Reihenfolge/Whitespace).
+             0.85: aggressiver (Risiko, Familien zusammenzulegen). -->
+        <record id="param_partner_dedup_name_threshold" model="ir.config_parameter">
+            <field name="key">partner_dedup.name_similarity_threshold</field>
+            <field name="value">0.90</field>
+        </record>
+
+        <!-- Bei Name-Mismatch (Email gleich, Name verschieden) WARN ins Log schreiben -->
+        <record id="param_partner_dedup_log_conflicts" model="ir.config_parameter">
+            <field name="key">partner_dedup.log_conflicts</field>
+            <field name="value">True</field>
+        </record>
+
+        <!-- Bei Email-Match auf Partner OHNE Login-User: bestehenden Partner verwenden,
+             auch wenn der Name nicht passt. Sicher, weil keine Konto-Übernahme möglich.
+             Beim Webshop-Signup wird der neue Login automatisch an den bestehenden
+             Partner gehängt. -->
+        <record id="param_partner_dedup_match_no_user_email_only" model="ir.config_parameter">
+            <field name="key">partner_dedup.match_no_user_email_only</field>
+            <field name="value">True</field>
+        </record>
+
+    </data>
+</odoo>

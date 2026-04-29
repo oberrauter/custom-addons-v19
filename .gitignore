@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+
+# Output / runtime artifacts der Dedup-Scripts
+partner_deduplicate_email/scripts/merge_output/
+partner_deduplicate_email/scripts/*.log
+partner_deduplicate_email/scripts/duplikate.csv
+partner_deduplicate_email/scripts/preview-fuzzy-*.csv
+partner_deduplicate_email/scripts/.env

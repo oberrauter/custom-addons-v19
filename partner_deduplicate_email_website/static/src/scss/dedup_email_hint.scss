@@ -1,0 +1,12 @@
+.partner-dedup-hint {
+    border-left: 3px solid var(--bs-info, #0dcaf0);
+    transition: opacity 0.15s ease-in;
+
+    &.alert-warning {
+        border-left-color: var(--bs-warning, #ffc107);
+    }
+
+    .alert-link {
+        margin-left: 0.25rem;
+    }
+}

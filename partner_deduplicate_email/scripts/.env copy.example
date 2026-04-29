@@ -1,0 +1,9 @@
+# Kopiere diese Datei zu .env und fülle die Werte aus.
+# .env NIE in Git committen — siehe .gitignore.
+
+ODOO_URL=
+ODOO_DB=
+ODOO_USER=
+
+# Empfohlen: API-Key statt Passwort (Profil → Account Security → New API Key)
+ODOO_PASSWORD=
